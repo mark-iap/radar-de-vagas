@@ -1,0 +1,91 @@
+# Critérios do Radar de vagas.
+# A nota máxima desenhada é 100:
+#   áreas (teto 36) + modelo (até 20) + senioridade (até 24) + salário (10) + local (10).
+# Edite palavras e pesos aqui. Não precisa mexer no código Python.
+
+collect:
+  # A API pública da Remotive às vezes ignora filtro. O coletor aplica de novo localmente.
+  # null = trazer o que a API devolver e deixar a nota destacar o que interessa.
+  category: null
+  search: null
+  limit: 100
+
+areas:
+  python:
+    label: Python
+    points: 16
+    keywords: [python, django, flask, fastapi, pandas, pytorch]
+  data:
+    label: Dados
+    points: 12
+    keywords: [data, dados, sql, analytics, etl, bi, "power bi", pandas, warehouse]
+  automation:
+    label: Automação
+    points: 12
+    keywords: [automation, automacao, rpa, airflow, n8n, zapier]
+  ai:
+    label: IA
+    points: 16
+    keywords:
+      - "machine learning"
+      - "deep learning"
+      - "inteligencia artificial"
+      - "generative ai"
+      - genai
+      - llm
+      - nlp
+      - pytorch
+      - ai
+      - ia
+      - llms
+
+area_cap: 36
+
+# Palavra curta na descrição gera falso positivo: "data" em "phone and data",
+# "ai" em "AI-generated". Essas só contam no título e nas tags.
+# Frases e palavras com o tamanho mínimo também valem na descrição.
+# Siglas curtas e específicas entram na exceção.
+description_min_length: 6
+description_short_allow: [sql, rpa, etl, llm, nlp, n8n]
+
+work_model_points:
+  remote: 20
+  hybrid: 14
+  onsite: 6
+  unknown: 8
+
+work_model_keywords:
+  remote: [remote, remoto, "work from home", "home office", anywhere]
+  hybrid: [hybrid, hibrido]
+  onsite: [onsite, "on-site", "on site", presencial, "in office", "no escritorio"]
+
+# Ordem de decisão no título: lead, senior, mid, junior, intern.
+# Se o título não disser, a senioridade fica "unknown".
+seniority_points:
+  intern: 24
+  junior: 24
+  mid: 10
+  senior: 2
+  lead: 0
+  unknown: 12
+
+seniority_keywords:
+  lead: [lead, head, diretor, diretora, director, coordenador, coordenadora, manager, gerente, lider]
+  senior: [senior, sr, staff, principal]
+  mid: [pleno, "mid-level", "mid level", "nivel pleno"]
+  junior: [junior, jr, "entry-level", "entry level", "nivel junior"]
+  intern: [estagio, internship, intern, trainee, aprendiz]
+
+salary_points: 10
+
+location_points: 10
+location_keywords:
+  - brasil
+  - brazil
+  - santos
+  - "sao paulo"
+  - latam
+  - "latin america"
+  - "america latina"
+  - worldwide
+  - americas

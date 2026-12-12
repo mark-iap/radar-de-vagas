@@ -1,0 +1,19 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[ui]
+hideTopBar = true
+
+[server]
+headless = true
+fileWatcherType = "none"
+
+[theme]
+primaryColor = "#0F6E6E"
+backgroundColor = "#F6F4EF"
+secondaryBackgroundColor = "#E5F1F1"
+textColor = "#1C2430"
+font = "sans serif"
