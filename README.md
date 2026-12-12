@@ -124,15 +124,6 @@ src/radar_vagas/          código do fluxo
 tests/                    pytest
 ```
 
-## Como explicar numa entrevista
-
-1. O problema é triagem, não "mais um scraper".
-2. Existe uma fonte pública com termo de uso, e o código credita essa fonte.
-3. Todo anúncio cai no mesmo schema antes de qualquer nota.
-4. A nota é uma soma que cabe num quadro. O YAML é o que eu editaria se o foco deixasse de ser vaga júnior.
-5. Duplicata é uma chave normalizada de empresa e título, e o SQL guarda o que sobrou.
-6. A amostra prova o painel sem depender da API, que hoje responde com poucas vagas.
-
 ## Licença
 
 [MIT](LICENSE). A amostra é fictícia. Vagas coletadas ao vivo continuam sendo conteúdo da Remotive e dos empregadores: o uso aqui é o painel local, com link para o anúncio original.
