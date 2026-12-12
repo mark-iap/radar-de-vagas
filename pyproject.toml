@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "radar-de-vagas"
+version = "0.1.0"
+description = "Coleta, classifica e mostra vagas júnior em Python, dados, automação e IA."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Radar de vagas" }]
+keywords = ["jobs", "sqlite", "python", "portfolio"]
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.39,<2", "pandas>=2"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+radar = "radar_vagas.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
